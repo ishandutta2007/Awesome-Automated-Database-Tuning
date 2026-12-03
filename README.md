@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/banner.svg" alt="Awesome Automated Database Tuning" width="100%"/>
+</p>
+
 # Awesome-Automated-Database-Tuning
 
 # Awesome Automated Database Tuning [![Awesome](https://awesome.re)](https://awesome.re)

@@ -1,0 +1,150 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="1200" height="320">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0f1e"/>
+      <stop offset="50%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#091526"/>
+    </linearGradient>
+
+    <!-- Accent Gradients -->
+    <linearGradient id="cyan-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+
+    <linearGradient id="emerald-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.8"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.2"/>
+    </linearGradient>
+
+    <linearGradient id="wave-fill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0"/>
+    </linearGradient>
+
+    <!-- Glow Filters -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <filter id="soft-glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="35" result="blur"/>
+    </filter>
+
+    <!-- Subtle Grid Pattern -->
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="1" stroke-opacity="0.5"/>
+    </pattern>
+
+    <!-- Clip Path -->
+    <clipPath id="banner-clip">
+      <rect width="1200" height="320" rx="16"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#banner-clip)">
+    <!-- Base Background -->
+    <rect width="1200" height="320" fill="url(#bg-grad)"/>
+    <rect width="1200" height="320" fill="url(#grid)"/>
+
+    <!-- Ambient Glowing Orbs (Background) -->
+    <circle cx="180" cy="70" r="130" fill="#0284c7" opacity="0.15" filter="url(#soft-glow)">
+      <animate attributeName="cx" values="180;220;180" dur="12s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.12;0.2;0.12" dur="8s" repeatCount="indefinite"/>
+    </circle>
+    <circle cx="1020" cy="250" r="150" fill="#6366f1" opacity="0.15" filter="url(#soft-glow)">
+      <animate attributeName="cx" values="1020;980;1020" dur="14s" repeatCount="indefinite"/>
+      <animate attributeName="opacity" values="0.12;0.22;0.12" dur="9s" repeatCount="indefinite"/>
+    </circle>
+
+    <!-- Dynamic Telemetry / Query Optimization Curve (Background, bottom-right & sweeping across) -->
+    <path d="M 0 265 Q 150 250, 300 220 T 600 185 T 900 130 T 1200 95 L 1200 320 L 0 320 Z" fill="url(#wave-fill)"/>
+    <path d="M 0 265 Q 150 250, 300 220 T 600 185 T 900 130 T 1200 95" fill="none" stroke="#38bdf8" stroke-width="2" stroke-opacity="0.35" stroke-dasharray="8 6">
+      <animate attributeName="stroke-dashoffset" from="0" to="-56" dur="4s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Secondary Latency Reduction Curve -->
+    <path d="M 0 290 Q 200 275, 400 255 T 800 210 T 1200 165" fill="none" stroke="#10b981" stroke-width="1.5" stroke-opacity="0.3" stroke-dasharray="5 5">
+      <animate attributeName="stroke-dashoffset" from="0" to="-40" dur="3s" repeatCount="indefinite"/>
+    </path>
+
+    <!-- Animated Data Flow Nodes (Right Side & Edges, away from center text) -->
+    <g opacity="0.55">
+      <!-- Node 1 -->
+      <circle cx="1040" cy="80" r="4" fill="#38bdf8">
+        <animate attributeName="r" values="3.5;5.5;3.5" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1040" cy="80" r="12" fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.4">
+        <animate attributeName="r" values="6;18;6" dur="2.5s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0;0.6" dur="2.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Node 2 -->
+      <circle cx="1110" cy="145" r="4" fill="#10b981">
+        <animate attributeName="r" values="3.5;5.5;3.5" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1110" cy="145" r="12" fill="none" stroke="#10b981" stroke-width="1" opacity="0.4">
+        <animate attributeName="r" values="6;18;6" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.6;0;0.6" dur="3s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Node 3 -->
+      <circle cx="1010" cy="215" r="4" fill="#818cf8">
+        <animate attributeName="r" values="3.5;5.5;3.5" dur="3.5s" repeatCount="indefinite"/>
+      </circle>
+
+      <!-- Connecting Lines -->
+      <line x1="1040" y1="80" x2="1110" y2="145" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.25"/>
+      <line x1="1110" y1="145" x2="1010" y2="215" stroke="#10b981" stroke-width="1" stroke-opacity="0.25"/>
+      <line x1="1040" y1="80" x2="1010" y2="215" stroke="#818cf8" stroke-width="1" stroke-opacity="0.2"/>
+    </g>
+
+    <!-- Subtle Left-Side Database Cylinder Icon (Background) -->
+    <g transform="translate(85, 115)" opacity="0.22">
+      <ellipse cx="45" cy="18" rx="40" ry="14" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M 5 18 L 5 72 A 40 14 0 0 0 85 72 L 85 18" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <path d="M 5 45 A 40 14 0 0 0 85 45" fill="none" stroke="#38bdf8" stroke-width="2"/>
+      <animateTransform attributeName="transform" type="translate" values="85,115; 85,109; 85,115" dur="5s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Foreground Backdrop Scrim to guarantee Title & Subtitle readability -->
+    <rect x="170" y="68" width="860" height="184" rx="16" fill="#0a0f1e" fill-opacity="0.68" stroke="#1e293b" stroke-width="1" stroke-opacity="0.8"/>
+
+    <!-- FOREGROUND: Title & Subtitle -->
+    <g text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+      <!-- Top Badge -->
+      <rect x="515" y="84" width="170" height="24" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1" stroke-opacity="0.6"/>
+      <text x="600" y="100" fill="#38bdf8" font-size="11" font-weight="600" letter-spacing="1.5">CURATED AWESOME LIST</text>
+
+      <!-- Main Title -->
+      <text x="600" y="154" fill="#f8fafc" font-size="38" font-weight="800" letter-spacing="-0.5">
+        Awesome Automated Database Tuning
+      </text>
+
+      <!-- Subtitle -->
+      <text x="600" y="190" fill="#94a3b8" font-size="16" font-weight="400" letter-spacing="0.3">
+        AI/ML Knob Optimizers  •  Index Advisors  •  SQL Analyzers  •  Observability
+      </text>
+
+      <!-- Feature Pills (Foreground, below subtitle) -->
+      <g transform="translate(0, 212)" font-size="12" font-weight="600">
+        <rect x="295" y="0" width="120" height="26" rx="13" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4"/>
+        <text x="355" y="17" fill="#e2e8f0">PostgreSQL</text>
+
+        <rect x="430" y="0" width="95" height="26" rx="13" fill="#1e293b" stroke="#10b981" stroke-opacity="0.4"/>
+        <text x="477.5" y="17" fill="#e2e8f0">MySQL</text>
+
+        <rect x="540" y="0" width="145" height="26" rx="13" fill="#1e293b" stroke="#818cf8" stroke-opacity="0.4"/>
+        <text x="612.5" y="17" fill="#e2e8f0">Query Tuning</text>
+
+        <rect x="700" y="0" width="135" height="26" rx="13" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.4"/>
+        <text x="767.5" y="17" fill="#e2e8f0">Open Source</text>
+      </g>
+    </g>
+
+    <!-- Outer Border -->
+    <rect width="1198" height="318" x="1" y="1" rx="15" fill="none" stroke="#1e293b" stroke-width="1.5"/>
+  </g>
+</svg>
